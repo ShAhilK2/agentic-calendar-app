@@ -4,7 +4,7 @@ services:
     container_name: agentic-calendar-postgres
     restart: unless-stopped
     ports:
-      - "5442:5432"
+      - "5443:5432"
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres

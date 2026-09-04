@@ -1,5 +1,6 @@
 import  type {Request,Response,NextFunction} from "express"
 import { descopeClient } from "../config/descope";
+import { ensureUser } from "../../repositories/user.repository";
 export type AuthContext = {
     authUserId  : string;
     email?: string;
@@ -47,9 +48,22 @@ export async function requireSession(req: Request, res: Response, next: NextFunc
 
         // user 
 
+        const user = await ensureUser(authUserId, email);
+
+
+        // Add req.auth
+        req.auth = {
+            authUserId,
+            email,
+            name: typeof claims.name === 'string' ? claims.name : undefined,
+            userId: user.id,
+            token: claims
+        };
+
+        next();
         
     } catch (error) {
-        
+        res.status(401).json({ error: 'session expired', success: false });
+        return;
     }
-    next();
 }

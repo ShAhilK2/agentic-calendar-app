@@ -19,7 +19,7 @@ app.use(cors({
 app.use(express.json());
 
 
-app.get("/health", async (_req, res) => {
+app.get("/", async (_req, res) => {
   try {
     await getPool().query("SELECT 1");
     res.json({ status: "ok", success: true, service: "agentic-calendar-backend", database: "up" });
